@@ -149,11 +149,10 @@
       ['you', 'What is a small thing that made you smile this week?'], ['them', 'A stranger held the lift for me. You?'],
       ['you', 'This chat, honestly.'], ['them', 'Ha. Same here.'],
     ];
-    var NAMES = ['Text', 'Play', 'Photos', 'Keep'];
+    var NAMES = ['Talk', 'Photos', 'Keep in touch'];
     var OPENED = [
-      '', 'Level 2 opened. Icebreaker cards and games are on.',
-      'Level 3 opened. Photos are allowed, checked first and shown once.',
-      'Level 4 opened. You are saved in each other\'s Connections.',
+      '', 'Photos opened. Each one is checked first and shown once.',
+      'Keep in touch opened. You are saved in each other\'s Connections.',
     ];
     var chat = $('[data-ladder-chat]', ladder);
     var status = $('[data-ladder-status]', ladder);
@@ -180,38 +179,98 @@
       chat.innerHTML = first;
       boxes.forEach(function (b) { b.checked = false; });
       agree.hidden = true; reset.hidden = true; talk.hidden = false;
-      status.textContent = 'Level 1 of 4. Keep talking to unlock the next level.';
+      status.textContent = 'Step 1 of 3. Keep talking to unlock the next step.';
       paint();
     };
     talk.addEventListener('click', function () {
-      for (var i = 0; i < 4 && said < SCRIPT.length; i += 1, said += 1) say(SCRIPT[said][0], SCRIPT[said][1]);
+      for (var i = 0; i < 6 && said < SCRIPT.length; i += 1, said += 1) say(SCRIPT[said][0], SCRIPT[said][1]);
       talk.hidden = true;
       agree.hidden = false;
-      ask.textContent = 'Open Level ' + (level + 1) + ': ' + NAMES[level] + '?';
+      ask.textContent = 'Open ' + NAMES[level] + '?';
       status.textContent = 'You have both talked enough. Now it needs two yeses.';
     });
     boxes.forEach(function (box) {
       box.addEventListener('change', function () {
         var yes = boxes.filter(function (b) { return b.checked; }).length;
         if (yes === 1) status.textContent = 'One yes is not enough. Nothing opens until you both agree.';
-        if (yes === 0) status.textContent = 'No pressure. The chat simply carries on at this level.';
+        if (yes === 0) status.textContent = 'No pressure. The chat simply carries on at this step.';
         if (yes < 2) return;
         level += 1;
         say('sys', OPENED[level - 1]);
         boxes.forEach(function (b) { b.checked = false; });
         agree.hidden = true;
         paint();
-        if (level === 4) {
-          status.textContent = 'Level 4 of 4. That took two people, every step of the way.';
+        if (level === 3) {
+          status.textContent = 'Step 3 of 3. That took two people, every step of the way.';
           reset.hidden = false;
         } else {
-          status.textContent = 'Level ' + level + ' of 4. Keep talking to unlock the next level.';
+          status.textContent = 'Step ' + level + ' of 3. Keep talking to unlock the next step.';
           talk.hidden = false;
         }
       });
     });
     reset.addEventListener('click', start);
     start();
+  }
+
+  // ----- "Wrong number": the opening of the first mind map chat (server/src/wrongnumber/maya.en.json)
+  var wn = $('[data-wn]');
+  if (wn) {
+    var BEATS = [
+      { say: ['Is the car outside? Coming down in 5. Don\u2019t tell ANYONE.'], options: ['Wrong number, I think.', 'Who is this?', 'Coming down from where?'] },
+      { say: ['Oh no. Sorry. Please delete that.', 'Actually. Can I ask a stranger one thing? You don\u2019t know me, so you have no reason to lie.'], options: ['Ask.', 'I have a minute. Go.'] },
+      { say: ['There are 200 people downstairs. It\u2019s my engagement party. I\u2019m sitting on the bathroom floor holding my shoes.', 'Three days ago I got a letter. Two years in Lisbon, restoring old buildings. The only thing I ever wanted. Nobody knows.', 'If you were me. First feeling. Don\u2019t think.'], options: ['Go. You\u2019ll always wonder otherwise.', 'You worked for this. Take what you earned.'] },
+    ];
+    var wnChat = $('[data-wn-chat]', wn);
+    var wnOptions = $('[data-wn-options]', wn);
+    var wnReset = $('[data-wn-reset]', wn);
+    var wnNote = $('[data-wn-note]', wn);
+    var wnLayers = $$('[data-wn-layers] li', wn);
+    var wnSay = function (who, text) {
+      var p = document.createElement('p');
+      p.className = 'bubble ' + who;
+      p.textContent = text;
+      wnChat.appendChild(p);
+      wnChat.scrollTop = wnChat.scrollHeight;
+    };
+    var wnBeat = function (index) {
+      wnOptions.textContent = '';
+      if (index >= BEATS.length) {
+        wnSay('sys', 'In the app Maya\u2019s night goes on. Your answers filled the first layer of your mind map.');
+        wnLayers[0].classList.add('on');
+        wnNote.textContent = 'Values is lit. Four more strangers fill the rest, one layer each.';
+        wnReset.hidden = false;
+        return;
+      }
+      BEATS[index].say.forEach(function (line) { wnSay('them', line); });
+      BEATS[index].options.forEach(function (text) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.textContent = text;
+        b.addEventListener('click', function () { wnSay('you', text); wnBeat(index + 1); });
+        wnOptions.appendChild(b);
+      });
+    };
+    var wnStart = function () {
+      wnChat.textContent = '';
+      wnLayers.forEach(function (li) { li.classList.remove('on'); });
+      wnNote.textContent = 'Each stranger fills one layer. Answer Maya to light up the first.';
+      wnReset.hidden = true;
+      wnBeat(0);
+    };
+    wnReset.addEventListener('click', wnStart);
+    wnStart();
+  }
+
+  // ----- "Let people find me by username" switch
+  var findme = $('[data-findme]');
+  if (findme) {
+    var findText = $('[data-findme-text]', findme);
+    $('[data-findme-switch]', findme).addEventListener('change', function (e) {
+      findText.textContent = e.target.checked
+        ? 'On. Someone who types your exact username can send you a request.'
+        : 'Off. Nobody can look you up.';
+    });
   }
 
   // ----- privacy receipt
@@ -238,6 +297,24 @@
     };
     var rt = tabs($('[role="tablist"]', regions), show);
     show(rt.buttons[0]);
+  }
+
+  // ----- share links: /u/<username> has no file, so the host serves 404.html and we fill it in.
+  // The name comes only from the address, is checked against the app's username rule,
+  // and is written as plain text. Nothing is looked up or sent.
+  var userPage = $('[data-user-page]');
+  var notFound = $('[data-not-found]');
+  if (userPage && notFound) {
+    var um = /^\/u\/@?([A-Za-z][A-Za-z0-9_]{2,19})\/?$/.exec(location.pathname);
+    if (um) {
+      var uname = um[1].toLowerCase();
+      $('[data-user-name]', userPage).textContent = '@' + uname;
+      $('[data-user-lead]', userPage).textContent = 'Someone shared this Zestlin username with you. To connect, send them a request from inside the app.';
+      $('[data-user-type]', userPage).textContent = uname;
+      document.title = '@' + uname + ' on Zestlin';
+      userPage.hidden = false;
+      notFound.hidden = true;
+    }
   }
 
   // ----- gentle reveal while scrolling
