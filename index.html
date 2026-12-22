@@ -20,8 +20,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/assets/fonts/outfit.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/assets/styles.css?v=1ef6410e56">
-<script src="/assets/app.js?v=1ef6410e56" defer></script>
+<link rel="stylesheet" href="/assets/styles.css?v=d0288d449a">
+<script src="/assets/app.js?v=d0288d449a" defer></script>
 </head>
 <body class="">
 <a class="skip" href="#main">Skip to content</a>
@@ -61,19 +61,23 @@
     <div class="hero-phone" data-carousel>
       <div class="phone">
         <div class="phone-screen">
-          <img src="/assets/screens/welcome.webp" width="720" height="1600" alt="The first screen: talk to anyone, stay unknown." fetchpriority="high" data-screen="welcome">
-          <img src="/assets/screens/mask.webp" width="720" height="1600" alt="Your mask: a made-up name and a shape instead of your name and face." loading="lazy" hidden data-screen="mask">
-          <img src="/assets/screens/home.webp" width="720" height="1600" alt="Home: one door for chatting now, and an optional one for finding a long-term partner." loading="lazy" hidden data-screen="home">
-          <img src="/assets/screens/galaxy.webp" width="720" height="1600" alt="The feelings galaxy: pick the planet that matches your mood." loading="lazy" hidden data-screen="galaxy">
-          <img src="/assets/screens/chat.webp" width="720" height="1600" alt="A chat, with the Trust Ladder across the top." loading="lazy" hidden data-screen="chat">
+          <img src="/assets/screens/welcome.webp" width="720" height="1440" alt="The first screen: meet people who feel what you feel." fetchpriority="high" data-screen="welcome">
+          <img src="/assets/screens/doors.webp" width="720" height="1440" alt="Two doors: one for chatting now, and an optional one for finding a long-term partner." loading="lazy" hidden data-screen="doors">
+          <img src="/assets/screens/galaxy.webp" width="720" height="1440" alt="The feelings galaxy: pick the planet that matches your mood." loading="lazy" hidden data-screen="galaxy">
+          <img src="/assets/screens/chat.webp" width="720" height="1440" alt="A chat with the three-step Trust Ladder across the top and a Strong wavelength hint." loading="lazy" hidden data-screen="chat">
+          <img src="/assets/screens/wrong-number.webp" width="720" height="1440" alt="A Wrong number chat: a written stranger asks what you would do, with replies to tap." loading="lazy" hidden data-screen="wrong-number">
+          <img src="/assets/screens/home.webp" width="720" height="1440" alt="Home: your mask and username, your growing planet, and the hobbies you picked." loading="lazy" hidden data-screen="home">
+          <img src="/assets/screens/connections.webp" width="720" height="1440" alt="Connections: find a friend by typing their whole username, and send a request." loading="lazy" hidden data-screen="connections">
         </div>
       </div>
       <div class="tabs" role="tablist" aria-label="App screens">
         <button type="button" role="tab" aria-selected="true" data-show="welcome">Welcome</button>
-        <button type="button" role="tab" aria-selected="false" data-show="mask" tabindex="-1">Your mask</button>
-        <button type="button" role="tab" aria-selected="false" data-show="home" tabindex="-1">Two doors</button>
+        <button type="button" role="tab" aria-selected="false" data-show="doors" tabindex="-1">Two doors</button>
         <button type="button" role="tab" aria-selected="false" data-show="galaxy" tabindex="-1">Feelings</button>
         <button type="button" role="tab" aria-selected="false" data-show="chat" tabindex="-1">Chat</button>
+        <button type="button" role="tab" aria-selected="false" data-show="wrong-number" tabindex="-1">Wrong number</button>
+        <button type="button" role="tab" aria-selected="false" data-show="home" tabindex="-1">Home</button>
+        <button type="button" role="tab" aria-selected="false" data-show="connections" tabindex="-1">Connections</button>
       </div>
       <button class="pause" type="button" data-pause aria-pressed="false">Pause</button>
     </div>

@@ -108,7 +108,7 @@ em { font-style: normal; color: var(--glow); }
 .hero-phone { display: grid; justify-items: center; gap: 18px; }
 .phone { width: min(300px, 74vw); padding: 10px; border-radius: 44px; background: linear-gradient(160deg, #2a2f52, #10121f); border: 1px solid var(--line-strong); box-shadow: 0 40px 90px -30px rgba(0, 0, 0, 0.9), 0 0 110px -30px rgba(255, 197, 107, 0.4); transform: rotate(2deg); transition: transform 0.4s; }
 .hero-phone:hover .phone { transform: rotate(0deg); }
-.phone-screen { position: relative; aspect-ratio: 9 / 20; border-radius: 34px; overflow: hidden; background: var(--ink); }
+.phone-screen { position: relative; aspect-ratio: 1 / 2; border-radius: 34px; overflow: hidden; background: var(--ink); }
 .phone-screen img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; animation: fade 0.5s; }
 @keyframes fade { from { opacity: 0; transform: scale(1.02); } }
 
